@@ -1,0 +1,58 @@
+# Java / Spring Boot
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.ctxt
+.mvn/wrapper/maven-wrapper.jar
+target/
+out/
+
+# Maven
+.mvn/timing.properties
+
+# Node / React
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+dist/
+build/
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE / Editor
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+logs/
+*.tmp
+*.temp
+
+# Test output
+test-results/
+playwright-report/
+
+# Local database or dumps
+*.sqlite
+*.db
+*.sql.gz
+
+# Misc
+*.swp
+*.swo
