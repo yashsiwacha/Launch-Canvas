@@ -1,8 +1,11 @@
 import MiniBarChart from "../components/MiniBarChart";
 import StatCard from "../components/StatCard";
 import { admissionsByMonth, collectionsByMonth, kpis } from "../data/mockData";
+import { useNavigate } from "react-router-dom";
 
 export default function DashboardPage() {
+  const navigate = useNavigate();
+
   return (
     <section className="space-y-8 fade-in-up">
       {/* Header */}
@@ -103,10 +106,34 @@ export default function DashboardPage() {
       <div className="fade-in-up" style={{ animationDelay: "0.5s" }}>
         <h3 className="text-lg font-bold text-slate-900 mb-4">Quick Actions</h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <button className="btn-primary w-full">Add Student</button>
-          <button className="btn-primary w-full">New Lead</button>
-          <button className="btn-secondary w-full">Create Fee</button>
-          <button className="btn-outline w-full">View Reports</button>
+          <button
+            type="button"
+            className="btn-primary w-full"
+            onClick={() => navigate("/app/students")}
+          >
+            Add Student
+          </button>
+          <button
+            type="button"
+            className="btn-primary w-full"
+            onClick={() => navigate("/app/leads")}
+          >
+            New Lead
+          </button>
+          <button
+            type="button"
+            className="btn-secondary w-full"
+            onClick={() => navigate("/app/fees")}
+          >
+            Create Fee
+          </button>
+          <button
+            type="button"
+            className="btn-outline w-full"
+            onClick={() => navigate("/app/notifications")}
+          >
+            View Reports
+          </button>
         </div>
       </div>
     </section>

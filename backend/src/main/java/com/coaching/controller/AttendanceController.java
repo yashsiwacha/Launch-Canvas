@@ -45,6 +45,11 @@ public class AttendanceController {
         return ResponseEntity.ok(attendanceService.getDailyAttendance(instituteId, date));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Attendance> updateAttendance(@PathVariable Long id, @RequestBody Attendance updates) {
+        return ResponseEntity.ok(attendanceService.updateAttendance(id, updates));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAttendance(@PathVariable Long id) {
         attendanceService.deleteAttendance(id);

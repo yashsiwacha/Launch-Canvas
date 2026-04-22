@@ -1,5 +1,6 @@
 package com.coaching.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -28,6 +29,7 @@ public class Student {
 
     private String course;
 
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "institute_id", nullable = false)
     private Institute institute;
@@ -39,9 +41,16 @@ public class Student {
     private Boolean active = true;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime enrolledAt = LocalDateTime.now();
+    private LocalDateTime enrolledAt;
 
     private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.enrolledAt == null) {
+            this.enrolledAt = LocalDateTime.now();
+        }
+    }
 
     @PreUpdate
     protected void onUpdate() {

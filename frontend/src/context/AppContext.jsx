@@ -30,6 +30,21 @@ export function AppProvider({ children }) {
     }
   }, [instituteId]);
 
+  const createStudent = useCallback(async (studentData) => {
+    if (!instituteId) return;
+    try {
+      const response = await apiClient.post("/students", {
+        ...studentData,
+        institute: { id: instituteId },
+        active: true
+      });
+      setStudents((prev) => [...prev, response.data]);
+    } catch (error) {
+      console.error("Failed to create student:", error);
+      throw error;
+    }
+  }, [instituteId]);
+
   // Fetch leads
   const fetchLeads = useCallback(async () => {
     if (!instituteId) return;
@@ -38,6 +53,21 @@ export function AppProvider({ children }) {
       setLeads(response.data || []);
     } catch (error) {
       console.error("Failed to fetch leads:", error);
+    }
+  }, [instituteId]);
+
+  const createLead = useCallback(async (leadData) => {
+    if (!instituteId) return;
+    try {
+      const response = await apiClient.post("/leads", {
+        ...leadData,
+        status: leadData.status || "NEW",
+        institute: { id: instituteId }
+      });
+      setLeads((prev) => [...prev, response.data]);
+    } catch (error) {
+      console.error("Failed to create lead:", error);
+      throw error;
     }
   }, [instituteId]);
 
@@ -52,12 +82,31 @@ export function AppProvider({ children }) {
     }
   }, [instituteId]);
 
-  // Fetch attendance for today
-  const fetchAttendance = useCallback(async () => {
+  const createFee = useCallback(async (feeData) => {
     if (!instituteId) return;
     try {
-      const today = new Date().toISOString().split('T')[0];
-      const response = await apiClient.get(`/attendance/institute/${instituteId}/date/${today}`);
+      const response = await apiClient.post("/fees", {
+        amount: Number(feeData.amount),
+        month: Number(feeData.month),
+        year: Number(feeData.year),
+        status: feeData.status || "PENDING",
+        paidAmount: Number(feeData.paidAmount || 0),
+        student: { id: Number(feeData.studentId) },
+        institute: { id: instituteId }
+      });
+      setFees((prev) => [...prev, response.data]);
+    } catch (error) {
+      console.error("Failed to create fee:", error);
+      throw error;
+    }
+  }, [instituteId]);
+
+  // Fetch attendance for a date (defaults to today)
+  const fetchAttendance = useCallback(async (dateValue) => {
+    if (!instituteId) return;
+    try {
+      const targetDate = dateValue || new Date().toISOString().split("T")[0];
+      const response = await apiClient.get(`/attendance/institute/${instituteId}/date/${targetDate}`);
       setAttendance(response.data || []);
     } catch (error) {
       console.error("Failed to fetch attendance:", error);
@@ -91,26 +140,71 @@ export function AppProvider({ children }) {
     }
   }, [fetchLeads]);
 
-  const toggleAttendance = useCallback(async (studentId) => {
+  const markAttendanceStatus = useCallback(async ({ studentId, present, date }) => {
+    if (!instituteId) return;
     try {
-      const today = new Date().toISOString().split('T')[0];
-      const existing = attendance.find(a => a.studentId === studentId);
-      
-      if (existing) {
-        await apiClient.put(`/attendance/${existing.id}`, { 
-          present: !existing.present 
+      const targetDate = date || new Date().toISOString().split("T")[0];
+      const existing = attendance.find(
+        (record) => record.student?.id === studentId || record.studentId === studentId
+      );
+
+      // Use POST upsert style to support both backend variants:
+      // - old backend without PUT /attendance/{id}
+      // - new backend with explicit update endpoint
+      let response;
+      try {
+        response = await apiClient.post("/attendance", {
+          ...(existing?.id ? { id: existing.id } : {}),
+          date: targetDate,
+          present,
+          student: { id: studentId },
+          institute: { id: instituteId }
         });
-      } else {
-        await apiClient.post('/attendance', {
-          studentId,
-          date: today,
-          present: true,
-          instituteId
-        });
+      } catch (primaryError) {
+        // Fallback A: update route for backends expecting PUT on existing records.
+        if (existing?.id) {
+          try {
+            response = await apiClient.put(`/attendance/${existing.id}`, { present });
+          } catch {
+            throw primaryError;
+          }
+        } else {
+          // Fallback B: primitive id payload for variants mapping request differently.
+          try {
+            response = await apiClient.post("/attendance", {
+              date: targetDate,
+              present,
+              studentId,
+              instituteId
+            });
+          } catch {
+            throw primaryError;
+          }
+        }
       }
-      await fetchAttendance();
+
+      // Immediate local update for snappy UI and to avoid stale button state.
+      setAttendance((prev) => {
+        const updated = response.data;
+        const updatedStudentId = updated?.student?.id || updated?.studentId;
+        const remaining = prev.filter((record) => {
+          const recordStudentId = record.student?.id || record.studentId;
+          return recordStudentId !== updatedStudentId;
+        });
+        return [...remaining, updated];
+      });
+
+      // Best-effort refresh from server to keep page in sync.
+      try {
+        await fetchAttendance(targetDate);
+      } catch {
+        // UI already updated from response, so ignore refresh failure.
+      }
+
+      return response.data;
     } catch (error) {
-      console.error("Failed to toggle attendance:", error);
+      console.error("Failed to mark attendance:", error);
+      throw error;
     }
   }, [attendance, fetchAttendance, instituteId]);
 
@@ -132,16 +226,19 @@ export function AppProvider({ children }) {
       instituteId,
       loading,
       setFees,
+      createStudent,
+      createLead,
+      createFee,
       convertLead,
       markFollowedUp,
-      toggleAttendance,
+      markAttendanceStatus,
       recordFeePayment,
       fetchStudents,
       fetchLeads,
       fetchFees,
       fetchAttendance
     }),
-    [attendance, fees, leads, students, instituteId, loading, convertLead, markFollowedUp, toggleAttendance, recordFeePayment, fetchStudents, fetchLeads, fetchFees, fetchAttendance]
+    [attendance, fees, leads, students, instituteId, loading, createStudent, createLead, createFee, convertLead, markFollowedUp, markAttendanceStatus, recordFeePayment, fetchStudents, fetchLeads, fetchFees, fetchAttendance]
   );
 
   return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
