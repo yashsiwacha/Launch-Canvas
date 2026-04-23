@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --brand: #0ea5e9;
+  --accent: #8b5cf6;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Poppins", sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-600 text-white font-semibold hover:bg-brand-700 transition-all duration-200 disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg border-2 border-slate-300 text-slate-900 font-semibold hover:border-brand-600 transition-all duration-200;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-brand-500 focus:outline-none transition-colors;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-lg shadow-lg border border-slate-100/50;
+  }
+
+  .shadow-soft {
+    @apply shadow-sm;
+  }
+
+  .shadow-medium {
+    @apply shadow-md;
+  }
+
+  .shadow-large {
+    @apply shadow-lg;
+  }
+
+  .animate-fade-in {
+    @apply opacity-100 transition-opacity duration-300;
+  }
+
+  .animate-shake {
+    @apply animate-bounce;
+  }
+
+  .roleBadgeClass {
+    @apply px-2 py-1 text-xs rounded font-medium;
+  }
+}

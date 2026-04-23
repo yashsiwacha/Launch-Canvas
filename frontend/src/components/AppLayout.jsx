@@ -34,7 +34,7 @@ export default function AppLayout({ onLogout }) {
 
         {/* Footer */}
         <footer className="border-t border-slate-200/50 bg-white/50 backdrop-blur px-6 py-4 text-center text-xs text-slate-500">
-          <p>© 2026 Launch Canvas • Institute Management Platform • All rights reserved</p>
+          <p>© 2026 CoachingOS • Institute Management Workspace • All rights reserved</p>
         </footer>
       </div>
     </div>

@@ -4,15 +4,15 @@ export default function LandingPage() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <div className="text-2xl font-bold text-brand-600">Launch Canvas</div>
+          <div className="text-2xl font-bold text-brand-600">EduGrowth CRM</div>
           <div className="hidden md:flex space-x-8">
             <a href="#features" className="text-slate-700 hover:text-brand-600">Features</a>
             <a href="#pricing" className="text-slate-700 hover:text-brand-600">Pricing</a>
             <a href="#contact" className="text-slate-700 hover:text-brand-600">Contact</a>
           </div>
           <div className="space-x-4">
-            <a href="/login" className="text-slate-700 hover:text-brand-600">Sign In</a>
-            <a href="/login" className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700">Get Started</a>
+            <a href="/manage/login" className="text-slate-700 hover:text-brand-600">Sign In</a>
+            <a href="/manage/login" className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700">Get Started</a>
           </div>
         </div>
       </nav>
@@ -21,14 +21,14 @@ export default function LandingPage() {
       <section className="pt-32 pb-20 px-4 bg-gradient-to-br from-brand-50 to-white">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-5xl font-bold text-slate-900 mb-6">
-            Manage Your Coaching Institute with Ease
+            Grow Admissions Faster with a Dedicated Coaching CRM
           </h1>
           <p className="text-xl text-slate-600 mb-8">
-            Complete student management, fee tracking, attendance, and lead management in one powerful platform.
-            Transform your coaching institute into a data-driven business.
+            EduGrowth CRM is your marketing and admissions engine for counseling follow-ups, inquiry tracking,
+            conversion analytics, and campaign visibility. Turn inquiries into enrollments with zero chaos.
           </p>
           <div className="space-x-4">
-            <a href="/login" className="inline-block bg-brand-600 text-white px-6 py-3 rounded-lg hover:bg-brand-700 font-semibold">
+            <a href="/manage/login" className="inline-block bg-brand-600 text-white px-6 py-3 rounded-lg hover:bg-brand-700 font-semibold">
               Start Free Trial
             </a>
             <a href="#features" className="inline-block border-2 border-brand-600 text-brand-600 px-6 py-3 rounded-lg hover:bg-brand-50">
@@ -46,33 +46,33 @@ export default function LandingPage() {
             {[
               {
                 icon: "📊",
-                title: "Dashboard Analytics",
-                desc: "Real-time insights into admissions, revenue, pending fees, and attendance metrics."
+                title: "Lead Funnel Analytics",
+                desc: "Track inquiry-to-admission conversion by source, counselor, and campaign in real time."
               },
               {
                 icon: "👥",
-                title: "Lead Management",
-                desc: "Track inquiries, follow-ups, and convert leads to admissions with our CRM pipeline."
+                title: "Counselor Pipeline",
+                desc: "Run structured follow-ups with clear stages, owner tracking, and daily call tasks."
               },
               {
                 icon: "🎓",
-                title: "Student Management",
-                desc: "Maintain detailed student profiles, courses, batches, and guardian information."
+                title: "Admission Workflows",
+                desc: "Generate offers, capture documents, and move admitted students into your ERP flow."
               },
               {
                 icon: "💰",
-                title: "Fee Management",
-                desc: "Create fee plans, track payments, manage installments, and send reminders automatically."
+                title: "Campaign ROI",
+                desc: "Measure spend, CPL, and enrollment contribution for each marketing channel."
               },
               {
                 icon: "📋",
-                title: "Attendance Tracking",
-                desc: "Mark daily attendance, generate reports, and identify attendance patterns."
+                title: "Daily Calling Queue",
+                desc: "Auto-prioritized callbacks to keep your team focused on the hottest opportunities."
               },
               {
                 icon: "🔔",
-                title: "Smart Notifications",
-                desc: "Automated reminders for fee dues, announcements, and important updates."
+                title: "Auto Follow-Up Nudges",
+                desc: "Never miss a lead with reminder nudges over WhatsApp, SMS, and email workflows."
               }
             ].map((feature, i) => (
               <div key={i} className="border border-slate-200 rounded-lg p-6 hover:shadow-lg transition">
@@ -88,15 +88,15 @@ export default function LandingPage() {
       {/* Benefits Section */}
       <section className="py-20 px-4 bg-slate-50">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-12 text-slate-900">Why Institute Owners Choose Us</h2>
+          <h2 className="text-4xl font-bold text-center mb-12 text-slate-900">Why Coaching Founders Choose EduGrowth</h2>
           <div className="space-y-4">
             {[
-              "Increase fee collections by 40% with automated reminders",
-              "Reduce admin time by 60% through automation",
-              "Convert more leads with efficient CRM management",
-              "Get actionable insights from real-time analytics",
-              "Mobile-friendly design for managing on-the-go",
-              "Secure and scalable architecture trusted by hundreds of institutes"
+              "Increase admission conversions with a disciplined follow-up engine",
+              "Cut lead leakage with counselor accountability and SLA reminders",
+              "Track every marketing rupee to optimize high-performing channels",
+              "Run faster admission cycles with document and counseling workflows",
+              "Manage the complete admissions team from mobile dashboards",
+              "Scale from one center to multi-branch operations with clean reporting"
             ].map((benefit, i) => (
               <div key={i} className="flex items-center space-x-4 p-4 bg-white rounded-lg border border-slate-200">
                 <div className="text-2xl">✓</div>
@@ -113,9 +113,9 @@ export default function LandingPage() {
           <h2 className="text-4xl font-bold text-center mb-16 text-slate-900">Simple, Transparent Pricing</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { name: "Starter", price: "₹2,999", students: "Up to 100 students", features: ["Basic Dashboard", "Student Management", "Fee Tracking", "Email Support"] },
-              { name: "Professional", price: "₹5,999", students: "Up to 500 students", features: ["All Starter Features", "Lead CRM", "Attendance Analytics", "Priority Support", "SMS Reminders"], highlight: true },
-              { name: "Enterprise", price: "Custom", students: "Unlimited", features: ["All Features", "Custom Integration", "Dedicated Support", "Staff Roles", "White Label Option"] }
+              { name: "Starter", price: "₹2,999", students: "Up to 300 monthly leads", features: ["Lead Funnel", "Counselor Tasks", "Source Tracking", "Email Support"] },
+              { name: "Growth", price: "₹5,999", students: "Up to 1200 monthly leads", features: ["All Starter Features", "Campaign ROI", "Advanced Automation", "Priority Support", "WhatsApp Nudges"], highlight: true },
+              { name: "Enterprise", price: "Custom", students: "Unlimited leads", features: ["All Features", "Multi-Branch Dashboards", "API Integrations", "Dedicated CSM", "White Label Option"] }
             ].map((plan, i) => (
               <div key={i} className={`rounded-lg border-2 p-8 ${plan.highlight ? "border-brand-600 bg-brand-50 shadow-lg" : "border-slate-200"}`}>
                 {plan.highlight && <div className="text-sm font-semibold text-brand-600 mb-2">POPULAR</div>}
@@ -142,10 +142,10 @@ export default function LandingPage() {
       {/* CTA Section */}
       <section className="py-20 px-4 bg-gradient-to-r from-brand-600 to-brand-700 text-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Coaching Institute?</h2>
-          <p className="text-xl mb-8 opacity-90">Join hundreds of institutes that are using Launch Canvas to streamline operations and grow revenue.</p>
-          <a href="/login" className="inline-block bg-white text-brand-600 px-8 py-3 rounded-lg font-semibold hover:bg-slate-100">
-            Start Your Free Trial Today
+          <h2 className="text-4xl font-bold mb-6">Ready to Fill More Seats This Session?</h2>
+          <p className="text-xl mb-8 opacity-90">Use EduGrowth CRM for admissions growth, and CoachingOS for operations once students enroll.</p>
+          <a href="/manage/login" className="inline-block bg-white text-brand-600 px-8 py-3 rounded-lg font-semibold hover:bg-slate-100">
+            Open Management System
           </a>
         </div>
       </section>
@@ -155,8 +155,8 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h3 className="font-bold text-white mb-4">Launch Canvas</h3>
-              <p className="text-sm">The all-in-one platform for coaching institutes.</p>
+              <h3 className="font-bold text-white mb-4">EduGrowth CRM</h3>
+              <p className="text-sm">Marketing and admissions website for coaching businesses.</p>
             </div>
             <div>
               <h3 className="font-bold text-white mb-4">Product</h3>
@@ -172,7 +172,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="border-t border-slate-700 pt-8 text-sm text-center">
-            <p>&copy; 2026 Launch Canvas. All rights reserved.</p>
+            <p>&copy; 2026 EduGrowth CRM. All rights reserved.</p>
           </div>
         </div>
       </footer>

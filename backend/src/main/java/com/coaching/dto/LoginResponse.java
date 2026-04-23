@@ -13,4 +13,5 @@ public class LoginResponse {
     private String fullName;
     private String role;
     private Long instituteId;
+    private String batch;
 }

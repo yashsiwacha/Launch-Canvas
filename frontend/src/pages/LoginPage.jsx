@@ -1,6 +1,17 @@
 import { useState } from "react";
 import apiClient from "../services/apiClient";
 
+const DEMO_USERS = [
+  { label: "Admin", email: "admin@demo.com", password: "admin123" },
+  { label: "Staff", email: "staff@demo.com", password: "staff123" },
+  { label: "Accounts", email: "accounts@demo.com", password: "accounts123" },
+  { label: "Teacher - Physics", email: "teacher.physics@demo.com", password: "teacher123" },
+  { label: "Teacher - Maths", email: "teacher.maths@demo.com", password: "teacher123" },
+  { label: "Student - Rajesh", email: "student.rajesh@demo.com", password: "student123" },
+  { label: "Student - Priya", email: "student.priya@demo.com", password: "student123" },
+  { label: "Student - Arjun", email: "student.arjun@demo.com", password: "student123" },
+];
+
 export default function LoginPage({ onLogin }) {
   const [email, setEmail] = useState("admin@demo.com");
   const [password, setPassword] = useState("admin123");
@@ -19,6 +30,10 @@ export default function LoginPage({ onLogin }) {
       const response = await apiClient.post("/auth/login", { email, password });
       localStorage.setItem("demo_auth_token", response.data.token);
       localStorage.setItem("institute_id", response.data.instituteId);
+      localStorage.setItem("user_role", response.data.role || "ADMIN");
+      localStorage.setItem("user_id", response.data.userId);
+      localStorage.setItem("user_name", response.data.fullName || "");
+      localStorage.setItem("user_batch", response.data.batch || "");
       onLogin();
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Please try again.");
@@ -41,6 +56,10 @@ export default function LoginPage({ onLogin }) {
       });
       localStorage.setItem("demo_auth_token", response.data.token);
       localStorage.setItem("institute_id", response.data.instituteId);
+      localStorage.setItem("user_role", response.data.role || "ADMIN");
+      localStorage.setItem("user_id", response.data.userId);
+      localStorage.setItem("user_name", response.data.fullName || "");
+      localStorage.setItem("user_batch", response.data.batch || "");
       onLogin();
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed. Please try again.");
@@ -64,18 +83,18 @@ export default function LoginPage({ onLogin }) {
           {/* Logo/Brand */}
           <div className="flex items-center gap-3 mb-8">
             <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-xl">LC</span>
+              <span className="text-white font-bold text-xl">CO</span>
             </div>
             <div>
-              <p className="font-bold text-slate-900">Launch Canvas</p>
-              <p className="text-xs text-slate-500">Institute Management</p>
+              <p className="font-bold text-slate-900">CoachingOS</p>
+              <p className="text-xs text-slate-500">Management Login</p>
             </div>
           </div>
 
           {/* Heading */}
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-slate-900">
-              {isRegister ? "Join Launch Canvas" : "Welcome Back"}
+              {isRegister ? "Create CoachingOS Workspace" : "Welcome Back"}
             </h1>
             <p className="mt-2 text-sm text-slate-600">
               {isRegister
@@ -205,18 +224,27 @@ export default function LoginPage({ onLogin }) {
             <div className="mt-6 p-4 rounded-xl bg-gradient-to-br from-brand-50/80 to-accent-50/50 border border-brand-200/50">
               <p className="font-semibold text-sm text-brand-900 mb-3">🎯 Try Demo Credentials:</p>
               <div className="space-y-2 text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-brand-700">Email:</span>
-                  <code className="bg-white px-2 py-1 rounded font-mono text-xs text-slate-900">
-                    admin@demo.com
-                  </code>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-brand-700">Password:</span>
-                  <code className="bg-white px-2 py-1 rounded font-mono text-xs text-slate-900">
-                    admin123
-                  </code>
-                </div>
+                {DEMO_USERS.map((demoUser) => (
+                  <button
+                    key={demoUser.email}
+                    type="button"
+                    onClick={() => {
+                      setEmail(demoUser.email);
+                      setPassword(demoUser.password);
+                      setError("");
+                    }}
+                    className="w-full rounded-lg border border-brand-200 bg-white/80 px-3 py-2 text-left transition hover:border-brand-400 hover:bg-white"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-brand-800 font-medium">{demoUser.label}</span>
+                      <span className="text-xs text-slate-500">Click to fill</span>
+                    </div>
+                    <div className="mt-1 flex items-center justify-between gap-3 text-xs">
+                      <span className="font-mono text-slate-700 truncate">{demoUser.email}</span>
+                      <span className="font-mono text-slate-500 shrink-0">{demoUser.password}</span>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           )}
@@ -236,7 +264,7 @@ export default function LoginPage({ onLogin }) {
 
         {/* Bottom Text */}
         <p className="mt-8 text-center text-sm text-slate-600">
-          Part of the <span className="font-semibold text-slate-900">Launch Canvas</span> platform
+          This is the <span className="font-semibold text-slate-900">CoachingOS management app</span>
         </p>
       </div>
     </div>

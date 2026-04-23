@@ -46,6 +46,7 @@ public class AuthService {
                 .fullName(user.getFullName())
                 .role(user.getRole().toString())
                 .instituteId(user.getInstitute().getId())
+            .batch(user.getBatch())
                 .build();
     }
 
@@ -80,6 +81,7 @@ public class AuthService {
                 .fullName(user.getFullName())
                 .role(user.getRole().toString())
                 .instituteId(institute.getId())
+            .batch(user.getBatch())
                 .build();
     }
 

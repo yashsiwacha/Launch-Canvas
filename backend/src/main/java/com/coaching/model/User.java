@@ -2,6 +2,7 @@ package com.coaching.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -35,6 +36,15 @@ public class User {
     @Column(nullable = false)
     private Boolean active = true;
 
+    /** For STUDENT role: which batch this student belongs to */
+    private String batch;
+
+    /** For STUDENT role: optional link to Student entity */
+    private Long linkedStudentId;
+
+    /** Default monthly salary for teachers/staff/accounting roles */
+    private BigDecimal monthlySalary;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -53,6 +63,6 @@ public class User {
     }
 
     public enum UserRole {
-        ADMIN, STAFF, ACCOUNTANT, TEACHER
+        ADMIN, STAFF, ACCOUNTANT, TEACHER, STUDENT
     }
 }

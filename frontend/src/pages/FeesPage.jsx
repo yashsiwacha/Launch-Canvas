@@ -13,7 +13,7 @@ const columns = [
 ];
 
 export default function FeesPage() {
-  const { fees, students, createFee } = useContext(AppContext);
+  const { fees, students, createFee, isTeacher, isStudent } = useContext(AppContext);
   const [receipt, setReceipt] = useState(null);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
@@ -59,6 +59,19 @@ export default function FeesPage() {
       setSaving(false);
     }
   };
+
+  if (isTeacher || isStudent) {
+    return (
+      <section className="space-y-4">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+          <h2 className="text-xl font-bold text-amber-900">Fee Access Restricted</h2>
+          <p className="mt-2 text-sm text-amber-800">
+            Teachers and students do not have access to the fee system.
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="space-y-4">

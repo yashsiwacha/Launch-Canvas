@@ -22,7 +22,8 @@ public class StudentService {
     }
 
     public List<Student> getStudentsByInstitute(Long instituteId) {
-        return studentRepository.findByInstituteId(instituteId);
+        // Returns only active (non-deleted) students
+        return studentRepository.findByInstituteIdAndActiveTrue(instituteId);
     }
 
     public Student updateStudent(Long id, Student updates) {

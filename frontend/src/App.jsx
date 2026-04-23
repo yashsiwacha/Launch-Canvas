@@ -8,14 +8,26 @@ import DashboardPage from "./pages/DashboardPage";
 import LeadsPage from "./pages/LeadsPage";
 import StudentsPage from "./pages/StudentsPage";
 import FeesPage from "./pages/FeesPage";
+import SalariesPage from "./pages/SalariesPage";
 import AttendancePage from "./pages/AttendancePage";
 import NotificationsPage from "./pages/NotificationsPage";
 import SettingsPage from "./pages/SettingsPage";
+import AssignmentsPage from "./pages/AssignmentsPage";
+import TimetablePage from "./pages/TimetablePage";
+import BatchTeacherPage from "./pages/BatchTeacherPage";
 
 function RequireAuth({ loggedIn, children }) {
   const location = useLocation();
   if (!loggedIn) {
     return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  return children;
+}
+
+function RequireRole({ allowedRoles, children }) {
+  const role = localStorage.getItem("user_role") || "ADMIN";
+  if (!allowedRoles.includes(role)) {
+    return <Navigate to="/manage/dashboard" replace />;
   }
   return children;
 }
@@ -26,24 +38,21 @@ export default function App() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if user already has a token from a previous session
     const token = localStorage.getItem("demo_auth_token");
-    if (token) {
-      setLoggedIn(true);
-    }
+    if (token) setLoggedIn(true);
     setLoading(false);
   }, []);
 
   const handleLogin = () => {
     setLoggedIn(true);
-    navigate("/dashboard");
+    navigate("/manage/dashboard");
   };
 
   const handleLogout = () => {
     setLoggedIn(false);
-    localStorage.removeItem("demo_auth_token");
-    localStorage.removeItem("institute_id");
-    navigate("/login");
+    ["demo_auth_token","institute_id","user_role","user_id","user_name","user_batch"]
+      .forEach(k => localStorage.removeItem(k));
+    navigate("/manage/login");
   };
 
   if (loading) {
@@ -51,37 +60,45 @@ export default function App() {
   }
 
   return (
-    <AppProvider>
-      <Routes>
-        {/* Public routes */}
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
+    <Routes>
+      {/* Marketing Website */}
+      <Route path="/" element={<LandingPage />} />
 
-        {/* Protected app routes */}
-        <Route
-          path="/app/*"
-          element={
-            <RequireAuth loggedIn={loggedIn}>
+      {/* Management System */}
+      <Route
+        path="/manage/login"
+        element={loggedIn ? <Navigate to="/manage/dashboard" replace /> : <LoginPage onLogin={handleLogin} />}
+      />
+      <Route
+        path="/manage/*"
+        element={
+          <RequireAuth loggedIn={loggedIn}>
+            <AppProvider>
               <AppLayout onLogout={handleLogout} />
-            </RequireAuth>
-          }
-        >
-          <Route index element={<Navigate to="/app/dashboard" replace />} />
-          <Route path="dashboard" element={<DashboardPage />} />
-          <Route path="leads" element={<LeadsPage />} />
-          <Route path="students" element={<StudentsPage />} />
-          <Route path="fees" element={<FeesPage />} />
-          <Route path="attendance" element={<AttendancePage />} />
-          <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="settings" element={<SettingsPage />} />
-        </Route>
+            </AppProvider>
+          </RequireAuth>
+        }
+      >
+        <Route index element={<Navigate to="/manage/dashboard" replace />} />
+        <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="leads" element={<RequireRole allowedRoles={["ADMIN", "STAFF"]}><LeadsPage /></RequireRole>} />
+        <Route path="students" element={<RequireRole allowedRoles={["ADMIN", "STAFF", "TEACHER"]}><StudentsPage /></RequireRole>} />
+        <Route path="fees" element={<RequireRole allowedRoles={["ADMIN", "STAFF", "ACCOUNTANT"]}><FeesPage /></RequireRole>} />
+        <Route path="salaries" element={<RequireRole allowedRoles={["ADMIN", "STAFF", "ACCOUNTANT"]}><SalariesPage /></RequireRole>} />
+        <Route path="attendance" element={<AttendancePage />} />
+        <Route path="assignments" element={<AssignmentsPage />} />
+        <Route path="timetable" element={<TimetablePage />} />
+        <Route path="batch-teachers" element={<RequireRole allowedRoles={["ADMIN", "STAFF"]}><BatchTeacherPage /></RequireRole>} />
+        <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="settings" element={<RequireRole allowedRoles={["ADMIN", "STAFF"]}><SettingsPage /></RequireRole>} />
+      </Route>
 
-        {/* Redirect login to app on success */}
-        <Route path="/dashboard" element={loggedIn ? <Navigate to="/app/dashboard" replace /> : <Navigate to="/login" replace />} />
-        
-        {/* Catch all */}
-        <Route path="*" element={<Navigate to={loggedIn ? "/app/dashboard" : "/"} replace />} />
-      </Routes>
-    </AppProvider>
+      {/* Legacy redirects */}
+      <Route path="/login" element={<Navigate to="/manage/login" replace />} />
+      <Route path="/app/*" element={<Navigate to="/manage/dashboard" replace />} />
+      <Route path="/dashboard" element={<Navigate to="/manage/dashboard" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
+

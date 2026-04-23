@@ -14,7 +14,7 @@ const columns = [
 ];
 
 export default function StudentsPage() {
-  const { students, createStudent } = useContext(AppContext);
+  const { students, createStudent, isTeacher, isStudent } = useContext(AppContext);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -61,14 +61,21 @@ export default function StudentsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-slate-900">Students</h2>
-          <p className="text-sm text-slate-600">Current active students by batch and fee status.</p>
+          <p className="text-sm text-slate-600">
+            {isTeacher
+              ? "Showing only students from your assigned batches."
+              : "Current active students by batch and fee status."}
+          </p>
         </div>
-        <button type="button" className="btn-primary" onClick={() => setOpen(true)}>
-          + Add Student
-        </button>
+        {!isTeacher && !isStudent ? (
+          <button type="button" className="btn-primary" onClick={() => setOpen(true)}>
+            + Add Student
+          </button>
+        ) : null}
       </div>
       <DataTable columns={columns} rows={rows} />
 
+      {!isTeacher && !isStudent ? (
       <FormModal
         open={open}
         title="Add New Student"
@@ -126,6 +133,7 @@ export default function StudentsPage() {
         </div>
         {saving ? <p className="text-sm text-slate-500">Saving student...</p> : null}
       </FormModal>
+      ) : null}
     </section>
   );
 }
